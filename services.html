@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Slow Services | Harbor Light Express</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #00AEEF;
+            --accent: #FFD700;
+            --dark: #1a1a1a;
+            --grey: #f4f7f6;
+            --white: #ffffff;
+            --text: #333;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: var(--grey); color: var(--text); }
+
+        /* --- NAVIGATION (EXACT MATCH TO INDEX) --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            background: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .logo { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.4rem; color: var(--primary); text-transform: uppercase; text-decoration: none;}
+        .logo img { height: 45px; }
+        .nav-links { display: flex; list-style: none; gap: 30px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 600; font-size: 0.95rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+        .quote-btn { background: var(--primary); color: white !important; padding: 10px 24px; border-radius: 50px; transition: 0.3s; }
+        .quote-btn:hover { background: var(--dark); transform: translateY(-2px); }
+
+        .hamburger { display: none; flex-direction: column; cursor: pointer; gap: 5px; }
+        .hamburger span { width: 28px; height: 3px; background: var(--dark); border-radius: 2px; }
+
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .nav-mobile-active {
+                display: flex !important;
+                flex-direction: column;
+                position: absolute;
+                top: 75px; left: 0; width: 100%;
+                background: white; padding: 40px;
+                border-bottom: 3px solid var(--primary);
+            }
+        }
+
+        /* --- SERVICES PAGE HEADER --- */
+        .page-header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1566576721346-d4a3b4eaad55?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 8% 140px;
+            text-align: center;
+        }
+        .page-header h1 { font-size: clamp(2.5rem, 5vw, 3.5rem); margin-bottom: 15px; }
+        .page-header p { font-size: 1.2rem; opacity: 0.9; max-width: 700px; margin: 0 auto; }
+
+        /* --- SERVICE TIERS --- */
+        .services-wrapper {
+            max-width: 1200px;
+            margin: -80px auto 60px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .tier-card {
+            background: var(--white);
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tier-card:hover { transform: translateY(-10px); }
+        .tier-card.featured { border: 3px solid var(--accent); }
+        .featured-tag { 
+            background: var(--accent); 
+            color: var(--dark); 
+            padding: 5px 30px; 
+            position: absolute; 
+            top: 20px; 
+            right: -30px; 
+            transform: rotate(45deg); 
+            font-size: 0.75rem; 
+            font-weight: 800; 
+        }
+
+        .tier-icon { font-size: 4rem; color: var(--primary); margin-bottom: 25px; }
+        .tier-name { font-size: 1.8rem; font-weight: 800; margin-bottom: 15px; color: var(--dark); }
+        .tier-desc { font-size: 0.95rem; color: #666; margin-bottom: 30px; line-height: 1.7; }
+        
+        .feature-list { list-style: none; text-align: left; margin-bottom: 40px; flex-grow: 1; }
+        .feature-list li { margin-bottom: 15px; display: flex; align-items: flex-start; gap: 12px; font-size: 0.9rem; }
+        .feature-list i { color: var(--primary); margin-top: 4px; }
+
+        .price { font-size: 2.5rem; font-weight: 800; color: var(--dark); margin-bottom: 25px; }
+        .price span { font-size: 1rem; color: #999; font-weight: 400; }
+
+        /* --- COMPARISON SECTION --- */
+        .comparison { padding: 80px 8%; background: var(--white); }
+        .comparison h2 { text-align: center; margin-bottom: 50px; font-size: 2.2rem; }
+        
+        .table-container { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 600px; }
+        th, td { padding: 20px; text-align: center; border-bottom: 1px solid #eee; }
+        th { background: var(--grey); font-weight: 700; color: var(--dark); }
+        .row-label { text-align: left; font-weight: 600; background: var(--grey); width: 250px; }
+        .highlight-cell { color: var(--primary); font-weight: 700; }
+
+        footer { padding: 60px 8% 20px; background: #111; color: white; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <img src="images/HLElogo.webp" alt="Logo">
+            <span>Harbor Light Express</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="tracking.html">Tracking</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="Get_a_Quote.html" class="quote-btn">Get a Quote</a></li>
+        </ul>
+        <div class="hamburger" id="mobMenu">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <h1>Leisurely Logistics</h1>
+        <p>Expertly curated delays for the modern, patient consumer. Why have it now when you can have it eventually?</p>
+    </header>
+
+    <div class="services-wrapper">
+        <div class="tier-card">
+            <div class="tier-icon"><i class="fas fa-bicycle"></i></div>
+            <h2 class="tier-name">Turtle Trek</h2>
+            <p class="tier-desc">The perfect entry-level delay. Ideal for items you don't actually need but felt like ordering anyway.</p>
+            <ul class="feature-list">
+                <li><i class="fas fa-check-circle"></i> Minimum 14-day transit time</li>
+                <li><i class="fas fa-check-circle"></i> Local detour included</li>
+                <li><i class="fas fa-check-circle"></i> Hand-delivered by a relaxed walker</li>
+            </ul>
+            <div class="price">$19<span> / parcel</span></div>
+            <a href="Get_a_Quote.html" class="quote-btn" style="display:block; text-align:center;">Choose Slow</a>
+        </div>
+
+        <div class="tier-card featured">
+            <div class="featured-tag">BEST VALUE</div>
+            <div class="tier-icon"><i class="fas fa-couch"></i></div>
+            <h2 class="tier-name">The Hibernator</h2>
+            <p class="tier-desc">Our flagship service. We treat your package like a fine wine—we let it age in our warehouse for weeks.</p>
+            <ul class="feature-list">
+                <li><i class="fas fa-check-circle"></i> Guaranteed 30+ day delay</li>
+                <li><i class="fas fa-check-circle"></i> Package takes a "Gap Year"</li>
+                <li><i class="fas fa-check-circle"></i> Weekly status: "Still Napping"</li>
+            </ul>
+            <div class="price">$45<span> / parcel</span></div>
+            <a href="Get_a_Quote.html" class="quote-btn" style="display:block; text-align:center; background: var(--dark);">Embrace The Wait</a>
+        </div>
+
+        <div class="tier-card">
+            <div class="tier-icon"><i class="fas fa-anchor"></i></div>
+            <h2 class="tier-name">Ancient Mariner</h2>
+            <p class="tier-desc">International shipping via rowboat. Your package will experience the high seas at 2 knots.</p>
+            <ul class="feature-list">
+                <li><i class="fas fa-check-circle"></i> Arrival date: TBD (Months)</li>
+                <li><i class="fas fa-check-circle"></i> Includes artisanal ocean salt</li>
+                <li><i class="fas fa-check-circle"></i> No GPS tracking allowed</li>
+            </ul>
+            <div class="price">$89<span> / parcel</span></div>
+            <a href="Get_a_Quote.html" class="quote-btn" style="display:block; text-align:center;">Go Nautical</a>
+        </div>
+    </div>
+
+    <section class="comparison">
+        <h2>Expectation vs. Reality</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Standard Shipping</th>
+                        <th>Harbor Light Express</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="row-label">Delivery Speed</td>
+                        <td>Stressfully Fast</td>
+                        <td class="highlight-cell">Comfortably Late</td>
+                    </tr>
+                    <tr>
+                        <td class="row-label">Tracking Accuracy</td>
+                        <td>Exact Location</td>
+                        <td class="highlight-cell">Vague Rumors</td>
+                    </tr>
+                    <tr>
+                        <td class="row-label">Package Condition</td>
+                        <td>Clean & Cold</td>
+                        <td class="highlight-cell">Well-Travelled</td>
+                    </tr>
+                    <tr>
+                        <td class="row-label">Driver Morale</td>
+                        <td>Coffee-Fueled Panic</td>
+                        <td class="highlight-cell">High (Fully Rested)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Harbor Light Express. We took 3 extra days to code this footer.</p>
+    </footer>
+
+    <script>
+        // HAMBURGER MENU LOGIC
+        const mobMenu = document.getElementById('mobMenu');
+        const navLinks = document.getElementById('navLinks');
+
+        mobMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('nav-mobile-active');
+        });
+    </script>
+</body>
+</html>

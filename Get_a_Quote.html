@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get a Quote | Harbor Light Express</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #00AEEF;
+            --accent: #FFD700;
+            --dark: #1a1a1a;
+            --grey: #f4f7f6;
+            --white: #ffffff;
+            --text: #333;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: var(--grey); color: var(--text); }
+
+        /* --- NAVIGATION (CONSISTENT) --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            background: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .logo { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.4rem; color: var(--primary); text-transform: uppercase; text-decoration: none;}
+        .logo img { height: 45px; }
+        .nav-links { display: flex; list-style: none; gap: 30px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 600; font-size: 0.95rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+        .quote-btn { background: var(--primary); color: white !important; padding: 10px 24px; border-radius: 50px; }
+        .hamburger { display: none; flex-direction: column; cursor: pointer; gap: 5px; }
+        .hamburger span { width: 28px; height: 3px; background: var(--dark); border-radius: 2px; }
+
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .nav-mobile-active {
+                display: flex !important;
+                flex-direction: column;
+                position: absolute;
+                top: 75px; left: 0; width: 100%;
+                background: white; padding: 40px;
+                border-bottom: 3px solid var(--primary);
+            }
+        }
+
+        /* --- QUOTE SECTION --- */
+        .quote-container {
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .quote-header { text-align: center; margin-bottom: 40px; }
+        .quote-header h1 { font-size: 2.5rem; color: var(--dark); }
+        .quote-header p { color: #666; margin-top: 10px; }
+
+        .quote-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+        }
+
+        .form-section { margin-bottom: 30px; border-bottom: 1px solid #eee; padding-bottom: 20px; }
+        .form-section h3 { margin-bottom: 20px; font-size: 1.1rem; color: var(--primary); text-transform: uppercase; }
+
+        .grid-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem; }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+        .form-group input:focus { border-color: var(--primary); }
+
+        /* --- PRICE DISPLAY --- */
+        .price-box {
+            background: var(--dark);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 30px;
+        }
+        .price-box h2 { font-size: 2.5rem; color: var(--accent); margin: 10px 0; }
+        .price-box p { font-size: 0.8rem; opacity: 0.7; }
+
+        .calculate-btn {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+        .calculate-btn:hover { background: #0093ca; transform: translateY(-2px); }
+
+        @media (max-width: 600px) {
+            .grid-inputs { grid-template-columns: 1fr; }
+        }
+
+        footer { padding: 50px 8% 20px; background: #111; color: white; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <img src="images/HLElogo.webp" alt="Logo">
+            <span>Harbor Light Express</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="tracking.html">Tracking</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="Get_a_Quote.html" class="quote-btn">Get a Quote</a></li>
+        </ul>
+        <div class="hamburger" id="mobMenu">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <div class="quote-container">
+        <div class="quote-header">
+            <h1>Calculate Your Delay</h1>
+            <p>Our prices are based on how much patience you require.</p>
+        </div>
+
+        <div class="quote-card">
+            <form id="quoteForm">
+                <div class="form-section">
+                    <h3>1. Shipment Details</h3>
+                    <div class="grid-inputs">
+                        <div class="form-group">
+                            <label>Origin Zip Code</label>
+                            <input type="text" id="origin" placeholder="e.g. 10001">
+                        </div>
+                        <div class="form-group">
+                            <label>Destination Zip Code</label>
+                            <input type="text" id="destination" placeholder="e.g. 90210">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>2. Parcel Size</h3>
+                    <div class="grid-inputs">
+                        <div class="form-group">
+                            <label>Weight (lbs)</label>
+                            <input type="number" id="weight" placeholder="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Package Type</label>
+                            <select id="packageType">
+                                <option value="10">Small Envelope (Standard Delay)</option>
+                                <option value="25">Box (Extra Heavy / Extra Slow)</option>
+                                <option value="50">Fragile (Requires 3-week inspection)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section" style="border: none;">
+                    <h3>3. Desired Inefficiency</h3>
+                    <div class="form-group">
+                        <label>Select Shipping Speed</label>
+                        <select id="speed">
+                            <option value="1">Standard Lateness (Free)</option>
+                            <option value="15">The Scenic Tour (+$15.00)</option>
+                            <option value="40">The Hibernator (Package will stay in a vault for a month) (+$40.00)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="price-box">
+                    <p>Estimated Total Cost</p>
+                    <h2 id="totalPrice">$0.00</h2>
+                    <p id="etaText">Estimated Arrival: Eventually</p>
+                </div>
+
+                <button type="button" class="calculate-btn" onclick="calculateQuote()">Calculate My Quote</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Harbor Light Express. Pricing is subject to change based on the weather and our mood.</p>
+    </footer>
+
+    <script>
+        // Menu Logic
+        const mobMenu = document.getElementById('mobMenu');
+        const navLinks = document.getElementById('navLinks');
+        mobMenu.addEventListener('click', () => navLinks.classList.toggle('nav-mobile-active'));
+
+        // Quote Logic
+        function calculateQuote() {
+            const weight = document.getElementById('weight').value || 0;
+            const packageBase = parseFloat(document.getElementById('packageType').value);
+            const speedAddon = parseFloat(document.getElementById('speed').value);
+            
+            // Funny formula: Base + (Weight * 0.5) + Speed Addon
+            const total = packageBase + (weight * 0.75) + speedAddon;
+            
+            document.getElementById('totalPrice').innerText = "$" + total.toFixed(2);
+            
+            const etas = [
+                "ETA: Maybe next month?",
+                "ETA: Whenever the driver finishes his coffee.",
+                "ETA: We've lost the calendar.",
+                "ETA: Winter 2026."
+            ];
+            document.getElementById('etaText').innerText = etas[Math.floor(Math.random() * etas.length)];
+        }
+    </script>
+</body>
+</html>

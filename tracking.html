@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Late-O-Meter | Harbor Light Express</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #00AEEF;
+            --accent: #FFD700;
+            --dark: #1a1a1a;
+            --grey: #f4f7f6;
+            --white: #ffffff;
+            --text: #333;
+            --delay-red: #ff4757;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: var(--grey); color: var(--text); }
+
+        /* --- NAVIGATION --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            background: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .logo { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.4rem; color: var(--primary); text-transform: uppercase; text-decoration: none;}
+        .logo img { height: 45px; }
+        .nav-links { display: flex; list-style: none; gap: 30px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 600; font-size: 0.95rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+        .quote-btn { background: var(--primary); color: white !important; padding: 10px 24px; border-radius: 50px; }
+        .hamburger { display: none; flex-direction: column; cursor: pointer; gap: 5px; }
+        .hamburger span { width: 28px; height: 3px; background: var(--dark); border-radius: 2px; }
+
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .nav-mobile-active {
+                display: flex !important;
+                flex-direction: column;
+                position: absolute;
+                top: 75px; left: 0; width: 100%;
+                background: white; padding: 40px;
+                border-bottom: 3px solid var(--primary);
+            }
+        }
+
+        /* --- TRACKING TOOLS --- */
+        .tracking-container { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+
+        .search-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .search-group { display: flex; gap: 10px; max-width: 500px; margin: 20px auto; }
+        .search-group input { flex: 1; padding: 15px; border: 2px solid #eee; border-radius: 10px; font-size: 1rem; outline: none; transition: 0.3s; }
+        .search-group input:focus { border-color: var(--primary); }
+        .search-group button { background: var(--dark); color: white; border: none; padding: 0 25px; border-radius: 10px; cursor: pointer; font-weight: 600; }
+
+        /* --- DASHBOARD --- */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+            display: none;
+        }
+
+        .meter-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .delay-circle {
+            width: 150px;
+            height: 150px;
+            border: 10px solid var(--grey);
+            border-top: 10px solid var(--delay-red);
+            border-radius: 50%;
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            animation: spin 4s linear infinite;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        .delay-value { font-size: 2rem; font-weight: 800; color: var(--delay-red); transform: rotate(-360deg); }
+
+        .details-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .live-timer {
+            background: #fff5f5;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid var(--delay-red);
+            margin-bottom: 20px;
+        }
+
+        .status-tag {
+            background: #fff3e0;
+            color: #ef6c00;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .timeline { margin-top: 10px; border-left: 2px dashed #ddd; padding-left: 25px; position: relative; }
+        .event { margin-bottom: 25px; position: relative; }
+        .event::before { content: '🐢'; position: absolute; left: -42px; background: white; padding: 2px; }
+        .event-date { font-size: 0.75rem; font-weight: 700; color: var(--primary); display: block; }
+
+        @media (max-width: 768px) {
+            .dashboard { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <img src="images/HLElogo.webp" alt="Logo">
+            <span>Harbor Light Express</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="tracking.html">Tracking</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="Get_a_Quote.html" class="quote-btn">Get a Quote</a></li>
+        </ul>
+        <div class="hamburger" id="mobMenu">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <div class="tracking-container">
+        <div class="search-card">
+            <h1>The Late-O-Meter</h1>
+            <p>Enter your ID to see exactly how much longer you have to wait.</p>
+            <div class="search-group">
+                <input type="text" id="trackInput" placeholder="Try: HLE-404-SLOW">
+                <button onclick="startTracking()">TRACK</button>
+            </div>
+        </div>
+
+        <div class="dashboard" id="dashboard">
+            <div class="meter-card">
+                <div class="status-tag">Guaranteed Late</div>
+                <h3>Current Status</h3>
+                <div class="delay-circle">
+                    <div class="delay-value" id="percent">88%</div>
+                </div>
+                <p><b id="status-text">Package is Hibernating</b></p>
+                <p style="font-size: 0.8rem; margin-top: 10px;">Your package is enjoying its time away from you.</p>
+            </div>
+
+            <div class="details-card">
+                <div class="live-timer">
+                    <p style="font-size: 0.8rem; text-transform: uppercase; font-weight: 700;">Remaining Anticipation Time:</p>
+                    <h2 id="timer">00 Days : 00 Hours : 00 Mins : 00 Secs</h2>
+                </div>
+
+                <h3>Official Delay Log</h3>
+                <div class="timeline">
+                    <div class="event">
+                        <span class="event-date">January 18, 2026 - 10:00 AM</span>
+                        <b>Package arrived at local diner</b>
+                        <p style="font-size: 0.8rem; opacity: 0.7;">Driver decided to stop for a second breakfast. ETA pushed back 4 hours.</p>
+                    </div>
+                    
+                    <div class="event">
+                        <span class="event-date">January 17, 2026 - 02:30 PM</span>
+                        <b>Scenic Route Selection</b>
+                        <p style="font-size: 0.8rem; opacity: 0.7;">Our sorting facility chose the "Long Way Around" route to ensure maximum delivery time.</p>
+                    </div>
+
+                    <div class="event">
+                        <span class="event-date">January 16, 2026 - 09:00 AM</span>
+                        <b>Order Processed (Slowly)</b>
+                        <p style="font-size: 0.8rem; opacity: 0.7;">We saw your order, but we decided to let it sit on the desk for a few days to build character.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const mobMenu = document.getElementById('mobMenu');
+        const navLinks = document.getElementById('navLinks');
+        mobMenu.addEventListener('click', () => navLinks.classList.toggle('nav-mobile-active'));
+
+        let countdownInterval;
+
+        function startTracking() {
+            const input = document.getElementById('trackInput').value;
+            if(!input) return alert("Please enter an ID.");
+
+            document.getElementById('dashboard').style.display = 'grid';
+            
+            // Set random initial time (3 to 7 days in seconds)
+            let totalSeconds = Math.floor(Math.random() * (604800 - 259200) + 259200);
+
+            if (countdownInterval) clearInterval(countdownInterval);
+
+            countdownInterval = setInterval(() => {
+                totalSeconds--;
+
+                if (totalSeconds <= 0) {
+                    clearInterval(countdownInterval);
+                    document.getElementById('timer').innerText = "Arriving... Eventually.";
+                    return;
+                }
+
+                const d = Math.floor(totalSeconds / 86400);
+                const h = Math.floor((totalSeconds % 86400) / 3600);
+                const m = Math.floor((totalSeconds % 3600) / 60);
+                const s = totalSeconds % 60;
+
+                document.getElementById('timer').innerText = 
+                    `${d.toString().padStart(2, '0')} Days : ` +
+                    `${h.toString().padStart(2, '0')} Hours : ` +
+                    `${m.toString().padStart(2, '0')} Mins : ` +
+                    `${s.toString().padStart(2, '0')} Secs`;
+            }, 1000);
+
+            window.scrollTo({ top: 500, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
